@@ -1,0 +1,1057 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tutoriel Git & GitHub</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: #333;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .header {
+            background-color: rgba(0, 0, 0, 0.8);
+            color: white;
+            padding: 15px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            z-index: 10;
+        }
+        
+        .header h1 {
+            font-size: 1.8rem;
+            margin-bottom: 5px;
+        }
+        
+        .header .subtitle {
+            font-size: 1rem;
+            opacity: 0.8;
+        }
+        
+        .slides-container {
+            flex: 1;
+            display: flex;
+            overflow: hidden;
+            position: relative;
+            padding: 20px;
+        }
+        
+        .slides {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+            height: 100%;
+            width: 100%;
+        }
+        
+        .slide {
+            min-width: 100%;
+            height: 100%;
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            overflow-y: auto;
+        }
+        
+        /* Style spécial pour la page de garde */
+        .title-page {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            text-align: center;
+            padding: 40px;
+        }
+        
+        .title-page .main-title {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.3);
+        }
+        
+        .title-page .sub-title {
+            font-size: 2rem;
+            margin-bottom: 40px;
+            color: #81c9fa;
+        }
+        
+        .assignment-container {
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 30px;
+            margin: 30px 0;
+            max-width: 800px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+        }
+        
+        .assignment-title {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: #ffcc00;
+            border-bottom: 2px solid #ffcc00;
+            padding-bottom: 10px;
+        }
+        
+        .assignment-description {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            text-align: left;
+            margin-bottom: 20px;
+        }
+        
+        .assignment-objectives {
+            text-align: left;
+            margin-top: 25px;
+        }
+        
+        .assignment-objectives h3 {
+            color: #4fc3f7;
+            margin-bottom: 15px;
+        }
+        
+        .assignment-objectives ul {
+            margin-left: 20px;
+            font-size: 1.1rem;
+        }
+        
+        .assignment-objectives li {
+            margin-bottom: 10px;
+        }
+        
+        .presenters {
+            margin-top: 40px;
+            padding-top: 30px;
+            border-top: 2px solid rgba(255, 255, 255, 0.3);
+            width: 100%;
+        }
+        
+        .presenters-title {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: #81c9fa;
+        }
+        
+        .presenters-list {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+        
+        .presenter {
+            background-color: rgba(255, 255, 255, 0.15);
+            padding: 15px 25px;
+            border-radius: 10px;
+            font-size: 1.2rem;
+            min-width: 200px;
+            text-align: center;
+            transition: transform 0.3s, background-color 0.3s;
+        }
+        
+        .presenter:hover {
+            transform: translateY(-5px);
+            background-color: rgba(255, 255, 255, 0.25);
+        }
+        
+        .start-button {
+            margin-top: 40px;
+            background-color: #ffcc00;
+            color: #1e3c72;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.3rem;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        .start-button:hover {
+            background-color: #ffd633;
+            transform: scale(1.05);
+        }
+        
+        .slide-title {
+            color: #2c3e50;
+            font-size: 2.5rem;
+            margin-bottom: 25px;
+            text-align: center;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #3498db;
+            width: 100%;
+        }
+        
+        .slide-content {
+            width: 100%;
+            max-width: 900px;
+            line-height: 1.6;
+            font-size: 1.2rem;
+        }
+        
+        .slide-content p {
+            margin-bottom: 20px;
+            text-align: justify;
+        }
+        
+        .code-block {
+            background-color: #2d3748;
+            color: #e2e8f0;
+            padding: 20px;
+            border-radius: 10px;
+            font-family: 'Courier New', monospace;
+            font-size: 1.1rem;
+            margin: 20px 0;
+            overflow-x: auto;
+            box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.5);
+        }
+        
+        .command {
+            color: #81e6d9;
+            margin-bottom: 10px;
+        }
+        
+        .explanation {
+            color: #cbd5e0;
+            font-size: 1rem;
+            margin-left: 10px;
+            margin-bottom: 15px;
+        }
+        
+        .git-logo {
+            color: #f05033;
+            font-size: 4rem;
+            margin-bottom: 20px;
+        }
+        
+        .github-logo {
+            color: #333;
+            font-size: 4rem;
+            margin-bottom: 20px;
+        }
+        
+        .key-points {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .point {
+            background-color: #3498db;
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            flex: 1;
+            min-width: 200px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(52, 152, 219, 0.3);
+        }
+        
+        .point i {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            display: block;
+        }
+        
+        .workflow-img {
+            width: 100%;
+            max-width: 800px;
+            margin: 20px auto;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .step {
+            background-color: #f8f9fa;
+            border-left: 5px solid #3498db;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 0 10px 10px 0;
+        }
+        
+        .step-number {
+            display: inline-block;
+            background-color: #3498db;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 30px;
+            margin-right: 10px;
+            font-weight: bold;
+        }
+        
+        .controls {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            background-color: rgba(0, 0, 0, 0.8);
+            color: white;
+            gap: 30px;
+        }
+        
+        .btn {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: bold;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 4px 10px rgba(52, 152, 219, 0.3);
+        }
+        
+        .btn:hover {
+            background-color: #2980b9;
+            transform: translateY(-2px);
+        }
+        
+        .btn:active {
+            transform: translateY(0);
+        }
+        
+        .btn-prev {
+            background-color: #7f8c8d;
+        }
+        
+        .btn-prev:hover {
+            background-color: #6c7b7d;
+        }
+        
+        .progress-container {
+            flex: 1;
+            max-width: 400px;
+        }
+        
+        .progress-bar {
+            height: 10px;
+            background-color: #34495e;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+        
+        .progress {
+            height: 100%;
+            background-color: #2ecc71;
+            width: 0%;
+            transition: width 0.3s;
+        }
+        
+        .slide-indicator {
+            text-align: center;
+            margin-top: 10px;
+            font-size: 0.9rem;
+            color: #bdc3c7;
+        }
+        
+        .slide-number {
+            font-weight: bold;
+            color: white;
+        }
+        
+        .navigation-dots {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: #7f8c8d;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .dot.active {
+            background-color: #3498db;
+            transform: scale(1.3);
+        }
+        
+        @media (max-width: 768px) {
+            .title-page .main-title {
+                font-size: 2.5rem;
+            }
+            
+            .title-page .sub-title {
+                font-size: 1.5rem;
+            }
+            
+            .assignment-container {
+                padding: 20px;
+            }
+            
+            .presenters-list {
+                flex-direction: column;
+                align-items: center;
+                gap: 15px;
+            }
+            
+            .slide-title {
+                font-size: 1.8rem;
+            }
+            
+            .slide-content {
+                font-size: 1rem;
+            }
+            
+            .btn {
+                padding: 10px 15px;
+                font-size: 0.9rem;
+            }
+            
+            .controls {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .progress-container {
+                order: -1;
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1><i class="fab fa-git-alt"></i> Tutoriel Git & GitHub <i class="fab fa-github"></i></h1>
+        <div class="subtitle">Diaporama interactif - Contrôle de version et collaboration</div>
+    </div>
+    
+    <div class="slides-container">
+        <div class="slides">
+            <!-- Page de garde -->
+            <div class="slide title-page">
+                <div class="main-title">Tutoriel Git & GitHub</div>
+                <div class="sub-title">Maîtrisez le contrôle de version</div>
+                
+                <div class="assignment-container">
+                    <div class="assignment-title">
+                        <i class="fas fa-tasks"></i> Énoncé du Projet
+                    </div>
+                    
+                    <div class="assignment-description">
+                        <p>Création d'un tutoriel complet sous forme de diaporama interactif présentant les concepts fondamentaux et avancés de Git et GitHub, destiné aux débutants en développement web et en gestion de version de code.</p>
+                    </div>
+                    
+                    <div class="assignment-objectives">
+                        <h3><i class="fas fa-bullseye"></i> Objectifs pédagogiques :</h3>
+                        <ul>
+                            <li>Comprendre les concepts de base du contrôle de version</li>
+                            <li>Maîtriser les commandes Git essentielles</li>
+                            <li>Apprendre à collaborer via GitHub</li>
+                            <li>Découvrir les bonnes pratiques de développement</li>
+                            <li>Savoir gérer les branches et les fusions</li>
+                            <li>Utiliser Git dans un workflow professionnel</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="presenters">
+                    <div class="presenters-title">
+                        <i class="fas fa-users"></i> Présenté par :
+                    </div>
+                    <div class="presenters-list">
+                        <div class="presenter"></div>
+                        <div class="presenter">FAYA Esso-Rong Lazare</div>
+                        <div class="presenter">NYABO Kodjo Messan Pacôme</div>
+                        <div class="presenter">EGBOHOU William Manguiliwe</div>
+			<div class="presenter">ATHON B. Maxime</div>
+                    </div>
+                </div>
+                
+                <button class="start-button" id="startButton">
+                    <i class="fas fa-play"></i> Commencer le tutoriel
+                </button>
+            </div>
+            
+            <!-- Slide 1 - Introduction -->
+            <div class="slide">
+                <div class="slide-title">Introduction à Git et GitHub</div>
+                <div class="slide-content">
+                    <div style="text-align: center; margin-bottom: 30px;">
+                        <i class="fab fa-git-alt git-logo"></i>
+                        <i class="fab fa-github github-logo"></i>
+                    </div>
+                    
+                    <p>Git est un <strong>système de contrôle de version distribué</strong> qui permet de suivre les modifications apportées aux fichiers au fil du temps.</p>
+                    
+                    <p>GitHub est une plateforme d'hébergement de code qui utilise Git. Elle facilite le travail collaboratif sur des projets de développement.</p>
+                    
+                    <div class="key-points">
+                        <div class="point">
+                            <i class="fas fa-history"></i>
+                            <h3>Historique complet</h3>
+                            <p>Conserve l'historique de toutes les modifications</p>
+                        </div>
+                        <div class="point">
+                            <i class="fas fa-code-branch"></i>
+                            <h3>Branches</h3>
+                            <p>Travaillez sur différentes versions du projet</p>
+                        </div>
+                        <div class="point">
+                            <i class="fas fa-users"></i>
+                            <h3>Collaboration</h3>
+                            <p>Travaillez à plusieurs sur le même projet</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Slide 2 - Installation -->
+            <div class="slide">
+                <div class="slide-title">Installation de Git</div>
+                <div class="slide-content">
+                    <p>Pour commencer à utiliser Git, vous devez d'abord l'installer sur votre machine.</p>
+                    
+                    <div class="step">
+                        <span class="step-number">1</span>
+                        <strong>Téléchargement</strong>
+                        <p>Rendez-vous sur <a href="https://git-scm.com/" target="_blank">git-scm.com</a> et téléchargez la version adaptée à votre système d'exploitation.</p>
+                    </div>
+                    
+                    <div class="step">
+                        <span class="step-number">2</span>
+                        <strong>Installation</strong>
+                        <p>Suivez les instructions d'installation. Sous Windows, Git Bash sera installé pour utiliser la ligne de commande.</p>
+                    </div>
+                    
+                    <div class="step">
+                        <span class="step-number">3</span>
+                        <strong>Configuration</strong>
+                        <p>Après installation, configurez votre identité Git :</p>
+                        <div class="code-block">
+                            <div class="command">git config --global user.name "Votre Nom"</div>
+                            <div class="explanation">Définit votre nom d'utilisateur</div>
+                            <div class="command">git config --global user.email "votre@email.com"</div>
+                            <div class="explanation">Définit votre adresse email</div>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <span class="step-number">4</span>
+                        <strong>Vérification</strong>
+                        <p>Vérifiez que Git est bien installé :</p>
+                        <div class="code-block">
+                            <div class="command">git --version</div>
+                            <div class="explanation">Affiche la version de Git installée</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Slide 3 - Concepts de base -->
+            <div class="slide">
+                <div class="slide-title">Concepts de base de Git</div>
+                <div class="slide-content">
+                    <p>Comprendre les concepts fondamentaux de Git est essentiel pour l'utiliser efficacement.</p>
+                    
+                                       
+                    <div class="key-points">
+                        <div class="point">
+                            <i class="fas fa-folder-open"></i>
+                            <h3>Dépôt (Repository)</h3>
+                            <p>Dossier contenant votre projet et son historique Git</p>
+                        </div>
+                        <div class="point">
+                            <i class="fas fa-plus-square"></i>
+                            <h3>Commit</h3>
+                            <p>Instantanné des modifications à un moment donné</p>
+                        </div>
+                    </div>
+                    
+                    <div class="key-points">
+                        <div class="point">
+                            <i class="fas fa-layer-group"></i>
+                            <h3>Zone de staging</h3>
+                            <p>Espace intermédiaire pour préparer les commits</p>
+                        </div>
+                        <div class="point">
+                            <i class="fas fa-code-branch"></i>
+                            <h3>Branche</h3>
+                            <p>Ligne de développement indépendante</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Slide 4 - Commandes de base -->
+            <div class="slide">
+                <div class="slide-title">Commandes Git essentielles</div>
+                <div class="slide-content">
+                    <p>Voici les commandes Git les plus importantes pour commencer :</p>
+                    
+                    <div class="code-block">
+                        <div class="command">git init</div>
+                        <div class="explanation">Initialise un nouveau dépôt Git dans le dossier courant</div>
+                        
+                        <div class="command">git status</div>
+                        <div class="explanation">Affiche l'état des fichiers (modifiés, à commiter, etc.)</div>
+                        
+                        <div class="command">git add .</div>
+                        <div class="explanation">Ajoute tous les fichiers modifiés à la zone de staging</div>
+                        
+                        <div class="command">git add nom_du_fichier</div>
+                        <div class="explanation">Ajoute un fichier spécifique à la zone de staging</div>
+                        
+                        <div class="command">git commit -m "message"</div>
+                        <div class="explanation">Crée un commit avec les fichiers en staging</div>
+                        
+                        <div class="command">git log</div>
+                        <div class="explanation">Affiche l'historique des commits</div>
+                    </div>
+                    
+                    <p style="margin-top: 20px;">Ces commandes constituent le flux de travail de base avec Git : <strong>modifier → ajouter → commiter</strong>.</p>
+                </div>
+            </div>
+            
+            <!-- Slide 5 - GitHub et dépôts distants -->
+            <div class="slide">
+                <div class="slide-title">GitHub et dépôts distants</div>
+                <div class="slide-content">
+                    <p>GitHub permet d'héberger vos dépôts Git en ligne et de collaborer avec d'autres développeurs.</p>
+                    
+                    <div class="step">
+                        <span class="step-number">1</span>
+                        <strong>Créer un compte GitHub</strong>
+                        <p>Rendez-vous sur <a href="https://github.com" target="_blank">github.com</a> et créez un compte gratuit.</p>
+                    </div>
+                    
+                    <div class="step">
+                        <span class="step-number">2</span>
+                        <strong>Créer un dépôt sur GitHub</strong>
+                        <p>Cliquez sur le bouton "+" en haut à droite et sélectionnez "New repository".</p>
+                    </div>
+                    
+                    <div class="step">
+                        <span class="step-number">3</span>
+                        <strong>Lier un dépôt local à GitHub</strong>
+                        <p>Si vous avez déjà un dépôt Git local :</p>
+                        <div class="code-block">
+                            <div class="command">git remote add origin https://github.com/votre-nom/nom-du-depot.git</div>
+                            <div class="explanation">Ajoute le dépôt distant comme origine</div>
+                            
+                            <div class="command">git branch -M main</div>
+                            <div class="explanation">Renomme la branche principale en "main"</div>
+                            
+                            <div class="command">git push -u origin main</div>
+                            <div class="explanation">Pousse le code vers GitHub et établit la liaison</div>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <span class="step-number">4</span>
+                        <strong>Cloner un dépôt existant</strong>
+                        <p>Pour récupérer un projet depuis GitHub :</p>
+                        <div class="code-block">
+                            <div class="command">git clone https://github.com/utilisateur/nom-du-depot.git</div>
+                            <div class="explanation">Crée une copie locale du dépôt distant</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Slide 6 - Branches et fusion -->
+            <div class="slide">
+                <div class="slide-title">Branches et fusion (Merge)</div>
+                <div class="slide-content">
+                    <p>Les branches permettent de développer des fonctionnalités indépendamment sans affecter la version principale.</p>
+                    
+                    <div class="code-block">
+                        <div class="command">git branch</div>
+                        <div class="explanation">Liste toutes les branches locales</div>
+                        
+                        <div class="command">git branch nom-de-la-branche</div>
+                        <div class="explanation">Crée une nouvelle branche</div>
+                        
+                        <div class="command">git checkout nom-de-la-branche</div>
+                        <div class="explanation">Bascule sur la branche spécifiée</div>
+                        
+                        <div class="command">git checkout -b nom-de-la-branche</div>
+                        <div class="explanation">Crée et bascule sur une nouvelle branche</div>
+                        
+                        <div class="command">git merge nom-de-la-branche</div>
+                        <div class="explanation">Fusionne la branche spécifiée dans la branche courante</div>
+                        
+                        <div class="command">git branch -d nom-de-la-branche</div>
+                        <div class="explanation">Supprime la branche spécifiée</div>
+                    </div>
+                    
+                    <div class="step" style="margin-top: 20px;">
+                        <p><strong>Bonnes pratiques :</strong> Créez une branche pour chaque nouvelle fonctionnalité ou correction de bug. Une fois terminé, fusionnez-la dans la branche principale.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Slide 7 - Commandes avancées -->
+            <div class="slide">
+                <div class="slide-title">Commandes avancées utiles</div>
+                <div class="slide-content">
+                    <p>Quelques commandes avancées qui vous seront très utiles :</p>
+                    
+                    <div class="code-block">
+                        <div class="command">git diff</div>
+                        <div class="explanation">Affiche les différences entre les fichiers modifiés et la dernière version</div>
+                        
+                        <div class="command">git stash</div>
+                        <div class="explanation">Sauvegarde temporairement les modifications non commitées</div>
+                        
+                        <div class="command">git stash pop</div>
+                        <div class="explanation">Restaure les modifications mises de côté</div>
+                        
+                        <div class="command">git reset --hard HEAD</div>
+                        <div class="explanation">Annule tous les changements locaux non commités (attention!)</div>
+                        
+                        <div class="command">git checkout -- nom-du-fichier</div>
+                        <div class="explanation">Annule les modifications sur un fichier spécifique</div>
+                        
+                        <div class="command">git remote -v</div>
+                        <div class="explanation">Affiche les dépôts distants configurés</div>
+                        
+                        <div class="command">git pull</div>
+                        <div class="explanation">Récupère les modifications depuis le dépôt distant et les fusionne</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Slide 8 - Workflow collaboratif -->
+            <div class="slide">
+                <div class="slide-title">Workflow collaboratif avec GitHub</div>
+                <div class="slide-content">
+                    <p>GitHub facilite la collaboration grâce à plusieurs fonctionnalités :</p>
+                    
+                    <div class="key-points">
+                        <div class="point">
+                            <i class="fas fa-code-pull-request"></i>
+                            <h3>Pull Requests</h3>
+                            <p>Proposez des modifications à un projet</p>
+                        </div>
+                        <div class="point">
+                            <i class="fas fa-bug"></i>
+                            <h3>Issues</h3>
+                            <p>Signalez des bugs ou suggérez des améliorations</p>
+                        </div>
+                    </div>
+                    
+                    <div class="key-points">
+                        <div class="point">
+                            <i class="fas fa-project-diagram"></i>
+                            <h3>Forks</h3>
+                            <p>Créez une copie personnelle d'un dépôt</p>
+                        </div>
+                        <div class="point">
+                            <i class="fas fa-tasks"></i>
+                            <h3>Projects</h3>
+                            <p>Organisez le travail avec des tableaux Kanban</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step" style="margin-top: 20px;">
+                        <p><strong>Processus typique de contribution :</strong></p>
+                        <ol style="margin-left: 20px; padding: 10px;">
+                            <li>Forkez le dépôt</li>
+                            <li>Clonez votre fork localement</li>
+                            <li>Créez une branche pour vos modifications</li>
+                            <li>Faites vos changements et commitez</li>
+                            <li>Poussez vos changements vers votre fork</li>
+                            <li>Créez une Pull Request sur le dépôt original</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Slide 9 - Bonnes pratiques -->
+            <div class="slide">
+                <div class="slide-title">Bonnes pratiques Git</div>
+                <div class="slide-content">
+                    <p>Pour utiliser Git efficacement, suivez ces bonnes pratiques :</p>
+                    
+                    <div class="step">
+                        <h3><i class="fas fa-comment-dots"></i> Messages de commit clairs</h3>
+                        <p>Utilisez des messages explicites qui décrivent ce que fait le commit :</p>
+                        <div class="code-block">
+                            <div class="command" style="color: #ffcc00;">git commit -m "Correction du bug d'affichage sur mobile"</div>
+                            <div class="explanation">👍 Clair et explicite</div>
+                            <div class="command" style="color: #ff6666;">git commit -m "fix"</div>
+                            <div class="explanation">👎 Trop vague</div>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <h3><i class="fas fa-code-branch"></i> Branches thématiques</h3>
+                        <p>Créez des branches pour chaque fonctionnalité ou correction :</p>
+                        <div class="code-block">
+                            <div class="command">feature/ajout-panier-achat</div>
+                            <div class="command">bugfix/correction-typo-header</div>
+                            <div class="command">hotfix/correction-securite-urgente</div>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <h3><i class="fas fa-sync-alt"></i> Commits fréquents</h3>
+                        <p>Faites des commits petits et fréquents plutôt que des gros commits monolithiques.</p>
+                    </div>
+                    
+                    <div class="step">
+                        <h3><i class="fas fa-book"></i> .gitignore</h3>
+                        <p>Utilisez un fichier .gitignore pour exclure les fichiers générés automatiquement (logs, dépendances, etc.).</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Slide 10 - Conclusion -->
+            <div class="slide">
+                <div class="slide-title">Conclusion et ressources</div>
+                <div class="slide-content">
+                    <div style="text-align: center; margin-bottom: 30px;">
+                        <i class="fab fa-git-alt git-logo"></i>
+                        <i class="fab fa-github github-logo"></i>
+                    </div>
+                    
+                    <p>Vous avez maintenant les bases pour utiliser Git et GitHub efficacement !</p>
+                    
+                    <div class="step">
+                        <h3><i class="fas fa-graduation-cap"></i> Ressources pour aller plus loin</h3>
+                        <ul style="margin-left: 20px; padding: 10px;">
+                            <li><strong>Documentation officielle Git :</strong> <a href="https://git-scm.com/doc" target="_blank">git-scm.com/doc</a></li>
+                            <li><strong>GitHub Learning Lab :</strong> <a href="https://lab.github.com/" target="_blank">lab.github.com</a></li>
+                            <li><strong>Interactive Git tutorial :</strong> <a href="https://learngitbranching.js.org/" target="_blank">learngitbranching.js.org</a></li>
+                            <li><strong>Git Cheat Sheet :</strong> <a href="https://education.github.com/git-cheat-sheet-education.pdf" target="_blank">Télécharger le mémo</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="step">
+                        <h3><i class="fas fa-rocket"></i> Prochaines étapes</h3>
+                        <p>Pratiquez en créant votre premier dépôt sur GitHub, en faisant des commits, en créant des branches et en expérimentant les différentes commandes.</p>
+                    </div>
+                    
+                    <div style="text-align: center; margin-top: 30px; padding: 20px; background-color: #e8f4fc; border-radius: 10px;">
+                        <h3>Bonne chance avec Git et GitHub !</h3>
+                        <p>N'hésitez pas à explorer et expérimenter pour maîtriser ces outils essentiels.</p>
+                    </div>
+                    
+                    <div style="text-align: center; margin-top: 40px; padding-top: 20px; border-top: 2px solid #eee;">
+                        <p><strong>Présenté par :</strong> FAYA Esso-Rong Lazare,EGBOHOU William Manguiliwe,NYABO Kodjo Messan Pacôme,ATHON B. Maxime</p>
+                        <p style="font-size: 0.9rem; color: #666; margin-top: 10px;">Merci pour votre attention !</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="controls" id="controls" style="display: none;">
+        <button class="btn btn-prev" id="prevBtn">
+            <i class="fas fa-arrow-left"></i> Précédent
+        </button>
+        
+        <div class="progress-container">
+            <div class="progress-bar">
+                <div class="progress" id="progress"></div>
+            </div>
+            <div class="slide-indicator">
+                Diapositive <span class="slide-number" id="currentSlide">1</span> sur <span id="totalSlides">11</span>
+            </div>
+            <div class="navigation-dots" id="navigationDots"></div>
+        </div>
+        
+        <button class="btn" id="nextBtn">
+            Suivant <i class="fas fa-arrow-right"></i>
+        </button>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const slidesContainer = document.querySelector('.slides');
+            const slides = document.querySelectorAll('.slide');
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            const progress = document.getElementById('progress');
+            const currentSlideElement = document.getElementById('currentSlide');
+            const totalSlidesElement = document.getElementById('totalSlides');
+            const navigationDots = document.getElementById('navigationDots');
+            const startButton = document.getElementById('startButton');
+            const controls = document.getElementById('controls');
+            
+            let currentSlide = 0;
+            const totalSlides = slides.length;
+            
+            // Afficher le nombre total de slides
+            totalSlidesElement.textContent = totalSlides;
+            
+            // Créer les points de navigation
+            for (let i = 0; i < totalSlides; i++) {
+                const dot = document.createElement('div');
+                dot.classList.add('dot');
+                if (i === 0) dot.classList.add('active');
+                dot.addEventListener('click', () => goToSlide(i));
+                navigationDots.appendChild(dot);
+            }
+            
+            // Mettre à jour l'affichage
+            function updateSlide() {
+                slidesContainer.style.transform = `translateX(-${currentSlide * 100}%)`;
+                progress.style.width = `${((currentSlide + 1) / totalSlides) * 100}%`;
+                currentSlideElement.textContent = currentSlide + 1;
+                
+                // Mettre à jour les points de navigation
+                document.querySelectorAll('.dot').forEach((dot, index) => {
+                    if (index === currentSlide) {
+                        dot.classList.add('active');
+                    } else {
+                        dot.classList.remove('active');
+                    }
+                });
+                
+                // Gérer l'état des boutons
+                prevBtn.disabled = currentSlide === 0;
+                prevBtn.style.opacity = currentSlide === 0 ? '0.5' : '1';
+                
+                // Masquer le bouton précédent sur la page de garde
+                if (currentSlide === 0) {
+                    prevBtn.style.visibility = 'hidden';
+                } else {
+                    prevBtn.style.visibility = 'visible';
+                }
+                
+                // Personnaliser le texte du bouton suivant sur la dernière slide
+                if (currentSlide === totalSlides - 1) {
+                    nextBtn.innerHTML = 'Terminer <i class="fas fa-check"></i>';
+                } else if (currentSlide === 0) {
+                    nextBtn.innerHTML = 'Commencer <i class="fas fa-arrow-right"></i>';
+                } else {
+                    nextBtn.innerHTML = 'Suivant <i class="fas fa-arrow-right"></i>';
+                }
+            }
+            
+            // Aller à une slide spécifique
+            function goToSlide(slideIndex) {
+                if (slideIndex >= 0 && slideIndex < totalSlides) {
+                    currentSlide = slideIndex;
+                    updateSlide();
+                }
+            }
+            
+            // Slide suivante
+            function nextSlide() {
+                if (currentSlide < totalSlides - 1) {
+                    currentSlide++;
+                    updateSlide();
+                    
+                    // Afficher les contrôles si on quitte la page de garde
+                    if (currentSlide === 1) {
+                        controls.style.display = 'flex';
+                    }
+                } else {
+                    // Fin de la présentation
+                    alert('Félicitations ! Vous avez terminé ce tutoriel Git et GitHub. Bon codage !');
+                }
+            }
+            
+            // Slide précédente
+            function prevSlide() {
+                if (currentSlide > 0) {
+                    currentSlide--;
+                    updateSlide();
+                    
+                    // Cacher les contrôles si on retourne à la page de garde
+                    if (currentSlide === 0) {
+                        controls.style.display = 'none';
+                    }
+                }
+            }
+            
+            // Événements des boutons
+            prevBtn.addEventListener('click', prevSlide);
+            nextBtn.addEventListener('click', nextSlide);
+            
+            // Bouton pour commencer le tutoriel
+            startButton.addEventListener('click', function() {
+                currentSlide = 1; // Aller à la première diapositive après la page de garde
+                updateSlide();
+                controls.style.display = 'flex';
+                
+                // Animation du bouton
+                this.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    this.style.transform = 'scale(1)';
+                }, 150);
+            });
+            
+            // Navigation au clavier
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'ArrowLeft') prevSlide();
+                if (e.key === 'ArrowRight') nextSlide();
+                if (e.key === 'Home') goToSlide(0);
+                if (e.key === 'End') goToSlide(totalSlides - 1);
+                
+                // Espace ou Entrée pour commencer depuis la page de garde
+                if (currentSlide === 0 && (e.key === ' ' || e.key === 'Enter')) {
+                    startButton.click();
+                    e.preventDefault();
+                }
+            });
+            
+            // Navigation tactile (swipe)
+            let touchStartX = 0;
+            let touchEndX = 0;
+            
+            slidesContainer.addEventListener('touchstart', (e) => {
+                touchStartX = e.changedTouches[0].screenX;
+            });
+            
+            slidesContainer.addEventListener('touchend', (e) => {
+                touchEndX = e.changedTouches[0].screenX;
+                handleSwipe();
+            });
+            
+            function handleSwipe() {
+                const swipeThreshold = 50;
+                const diff = touchStartX - touchEndX;
+                
+                if (Math.abs(diff) > swipeThreshold) {
+                    if (diff > 0) {
+                        // Swipe gauche -> suivante
+                        nextSlide();
+                    } else {
+                        // Swipe droite -> précédente
+                        prevSlide();
+                    }
+                }
+            }
+            
+            // Initialisation
+            updateSlide();
+            
+            // Cacher les contrôles sur la page de garde
+            controls.style.display = 'none';
+        });
+    </script>
+</body>
+</html>
